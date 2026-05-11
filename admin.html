@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel fabric.bin</title>
+    <!-- Estilos básicos -->
+    <style>
+        body { font-family: sans-serif; background: #111; color: #eee; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #222; padding: 20px; border-radius: 8px; }
+        input, textarea, button { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #444; background: #333; color: #fff; box-sizing: border-box;}
+        button { background: #05f; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #07f; }
+        h1 { text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>fabric.bin Admin</h1>
+        <form id="product-form">
+            <input type="text" id="nombre" placeholder="Nombre del producto" required>
+            <input type="url" id="img" placeholder="URL de la Miniatura" required>
+            <textarea id="previa" placeholder="Descripción corta"></textarea>
+            <textarea id="completa" placeholder="Descripción detallada"></textarea>
+            <input type="url" id="link" placeholder="Link final" required>
+            <button type="submit">Publicar</button>
+        </form>
+    </div>
+
+    <!-- Script de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // REEMPLAZA ESTOS DATOS CON LOS TUYOS
+        const supabaseUrl = 'https://zfmpacvvrcmevdamvvqi.supabase.co/rest/v1/';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmbXBhY3Z2cmNtZXZkYW12dnFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjAyNjQsImV4cCI6MjA5NDA5NjI2NH0.G-bNAYwzOQfzrrGcVfudL3c2VXiiuClhR-6VjOP_53M';
+        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        document.getElementById('product-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const { data, error } = await supabase
+                .from('productos')
+                .insert([{ 
+                    nombre: document.getElementById('nombre').value,
+                    miniatura_url: document.getElementById('img').value,
+                    info_previa: document.getElementById('previa').value,
+                    descripcion_completa: document.getElementById('completa').value,
+                    link_final: document.getElementById('link').value
+                }]);
+            
+            if (error) {
+                alert("Error al publicar: " + error.message);
+            } else {
+                alert("¡Producto publicado con éxito!");
+            }
+        };
+    </script>
+</body>
+</html>
